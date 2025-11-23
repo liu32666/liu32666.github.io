@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🇹🇭</title>
+    
+    <link rel="manifest" href="manifest.json?v=2">
+    <meta name="theme-color" content="#0f2027">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2300ff9d%22/><text y=%2250%22 x=%2250%22 font-size=%2260%22 text-anchor=%22middle%22 dy=%22.3em%22>🇹🇭</text></svg>">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Prompt:wght@400;600;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* --- 泰帥配色系統 (Cyberpunk) --- */
+            --neon-green: #00ff9d;
+            --neon-cyan: #00f3ff; /* 高亮青色，文字超清楚 */
+            --neon-pink: #ff0055;
+            --neon-purple: #bc13fe;
+            
+            /* 背景：深邃星空藍 (有質感、不死黑) */
+            --bg-dark: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+            
+            /* 卡片：深色半透明磨砂 */
+            --card-bg: rgba(20, 25, 40, 0.75);
+            
+            --text-main: #ffffff;
+            --text-sub: #e0e0e0;
+            --nav-height: 70px;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Prompt', 'Noto Sans TC', sans-serif;
+            margin: 0; padding: 0;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            padding-bottom: calc(var(--nav-height) + 50px);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- 背景動態粒子 (氣氛擔當) --- */
+        .bg-particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none; overflow: hidden;
+        }
+        .particle {
+            position: absolute; display: block; 
+            width: 20px; height: 20px; background: rgba(255, 255, 255, 0.05); 
+            bottom: -50px; animation: floatUp 25s infinite linear;
+            border-radius: 50%;
+        }
+        .particle:nth-child(1){ left: 10%; width: 20px; height: 20px; animation-duration: 15s; }
+        .particle:nth-child(2){ left: 30%; width: 40px; height: 40px; animation-duration: 25s; animation-delay: 2s;}
+        .particle:nth-child(3){ left: 70%; width: 15px; height: 15px; animation-duration: 20s; animation-delay: 4s;}
+        .particle:nth-child(4){ left: 90%; width: 30px; height: 30px; animation-duration: 18s; }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- 0. 頂部閱讀進度條 --- */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 4px; 
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+            z-index: 9999; width: 0%; transition: width 0.1s;
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        /* --- 1. Header (經典流動漸層) --- */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            color: white; text-align: center; padding: 70px 20px 100px;
+            border-radius: 0 0 50px 50px; position: relative; z-index: 1;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        /* 標題 Glitch 效果 */
+        .glitch-title {
+            font-size: 3rem; font-weight: 900; letter-spacing: 2px;
+            display: inline-block; position: relative;
+            animation: glitch-skew 4s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            20% { transform: skew(-2deg); }
+            40% { transform: skew(2deg); }
+            60% { transform: skew(0deg); }
+            100% { transform: skew(0deg); }
+        }
+        
+        .hero p { font-size: 1.2rem; opacity: 0.95; margin-top: 10px; letter-spacing: 3px; font-weight: 700; }
+
+        .container { max-width: 800px; margin: -80px auto 0; padding: 0 15px; position: relative; z-index: 2; }
+
+        /* --- 通用卡片樣式 --- */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-radius: 20px;
+            position: relative; overflow: hidden;
+        }
+
+        /* --- 2. 帥氣倒數 --- */
+        .cyber-countdown {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid var(--neon-green);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 0 25px rgba(0, 255, 157, 0.3);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .cyber-countdown::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%; pointer-events: none;
+        }
+        .cyber-title { color: var(--neon-green); font-family: 'Orbitron', sans-serif; font-size: 0.9rem; letter-spacing: 4px; margin-bottom: 10px; text-transform: uppercase; text-shadow: 0 0 5px var(--neon-green);}
+        .cyber-time { 
+            font-family: 'Orbitron', sans-serif; font-size: 4.5rem; line-height: 1;
+            background: -webkit-linear-gradient(#fff, #ccc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px var(--neon-green);
+        }
+        .cyber-status { color: var(--neon-cyan); font-size: 0.9rem; margin-top: 10px; font-weight: bold; letter-spacing: 1px; animation: blink 2s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        /* --- 3. 元件樣式 --- */
+        .section-title { 
+            text-align: center; margin: 45px 0 25px; font-size: 1.4rem; font-weight: 800; color: white;
+            display: flex; align-items: center; justify-content: center; gap: 15px; text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        .section-title::before, .section-title::after { content: ''; height: 3px; width: 40px; background: white; border-radius: 2px; opacity: 0.5;}
+
+        /* 檢查清單 */
+        .checklist-group { padding: 20px; margin-bottom: 25px; border-top: 4px solid #ff7675; }
+        .check-item { display: flex; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 1rem; color: white; }
+        .check-item:last-child { border-bottom: none; }
+        .check-icon { min-width: 25px; color: var(--neon-green); font-weight: bold; margin-right: 10px; text-shadow: 0 0 8px var(--neon-green);}
+
+        /* 預算表 */
+        .budget-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
+        .budget-card { padding: 20px 15px; text-align: center; border-bottom: 4px solid #fdcb6e; }
+        .budget-val { font-size: 1.4rem; font-weight: 800; color: white; margin: 5px 0; }
+        .budget-txt { font-size: 0.85rem; color: #ccc; }
+
+        /* --- 4. 行程與推薦 --- */
+        .day-card { margin-bottom: 35px; }
+        .day-header {
+            background: linear-gradient(135deg, #00cba9, #00b894); padding: 20px 25px; color: white;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .day-title { font-size: 1.3rem; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.2);}
+        .day-date { background: rgba(255,255,255,0.25); padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3);}
+        .day-body { padding: 25px 20px; }
+
+        /* 一鍵導航按鈕 */
+        .map-btn {
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.1); color: var(--neon-cyan); font-weight: 700;
+            padding: 15px; border-radius: 14px; margin-bottom: 25px;
+            font-size: 1rem; border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); transition: all 0.1s;
+            position: relative; overflow: hidden; text-shadow: 0 0 5px var(--neon-cyan);
+        }
+        .map-btn:active { transform: scale(0.96); box-shadow: none; background: rgba(0, 243, 255, 0.2);}
+
+        /* Timeline */
+        ul.timeline { list-style: none; padding: 0; margin: 0; }
+        ul.timeline li { 
+            position: relative; padding-left: 35px; margin-bottom: 20px; 
+            line-height: 1.6; color: white; font-size: 1.05rem;
+        }
+        ul.timeline li::before { 
+            content: ''; position: absolute; left: 10px; top: 10px;
+            width: 12px; height: 12px; border-radius: 50%; background: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* 連結 (高亮青色 - 解決看不清楚的問題) */
+        .place-link { 
+            color: var(--neon-cyan); font-weight: 600; 
+            border-bottom: 1px dashed var(--neon-cyan); transition: 0.3s;
+            text-shadow: 0 0 5px rgba(0, 243, 255, 0.4); /* 增加發光讓文字更浮出 */
+        }
+        .place-link:hover { color: white; text-shadow: 0 0 10px var(--neon-cyan); border-bottom-style: solid;}
+        
+        .place-meta { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .meta-tag { 
+            font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; 
+            background: rgba(255,255,255,0.15); color: white; 
+            font-weight: 600; display: flex; align-items: center; border: 1px solid rgba(255,255,255,0.2);
+        }
+        .meta-tag.star { color: #ffd700; border-color: #ffd700; text-shadow: 0 0 5px #ffd700; }
+
+        /* 推薦清單 */
+        details.rec-box { margin-top: 15px; }
+        details.rec-box summary {
+            list-style: none; background: rgba(255,255,255,0.1); padding: 16px; border-radius: 16px;
+            font-weight: 700; color: white; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.2s; border: 1px solid rgba(255,255,255,0.2);
+        }
+        details.rec-box summary:hover { background: rgba(255,255,255,0.2); }
+        details.rec-box summary:after { content: '+'; font-size: 1.2rem; color: #aaa; }
+        details.rec-box[open] summary:after { content: '-'; color: var(--neon-cyan); }
+        details.rec-box[open] summary { border-radius: 16px 16px 0 0; background: rgba(0, 243, 255, 0.2); color: var(--neon-cyan); border-color: var(--neon-cyan); }
+        
+        .rec-content { border: 1px solid rgba(255,255,255,0.2); border-top: none; padding: 0; border-radius: 0 0 16px 16px; overflow: hidden; background: rgba(0,0,0,0.3); }
+        
+        /* 瀑布流項目 */
+        .rec-category-title { background: rgba(0,0,0,0.3); padding: 8px 15px; font-size: 0.8rem; font-weight: bold; color: #ccc; letter-spacing: 1px; }
+        .rec-item { 
+            display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); color: white;
+            opacity: 0; transform: translateX(-20px);
+        }
+        
+        /* Stagger Animation */
+        details.rec-box[open] .rec-item { animation: slideIn 0.3s forwards; }
+        /* 設定多個延遲以適應長清單 */
+        details.rec-box[open] .rec-item:nth-child(1) { animation-delay: 0.05s; }
+        details.rec-box[open] .rec-item:nth-child(2) { animation-delay: 0.1s; }
+        details.rec-box[open] .rec-item:nth-child(3) { animation-delay: 0.15s; }
+        details.rec-box[open] .rec-item:nth-child(4) { animation-delay: 0.2s; }
+        details.rec-box[open] .rec-item:nth-child(5) { animation-delay: 0.25s; }
+        details.rec-box[open] .rec-item:nth-child(n+6) { animation-delay: 0.3s; }
+        @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+
+        /* 四宮格 */
+        .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .info-card {
+            padding: 18px; border-radius: 16px; border-top: 4px solid #ccc;
+            font-size: 0.9rem; color: #ddd; transition: transform 0.2s;
+        }
+        .info-card:hover { transform: translateY(-3px); }
+        .info-card h4 { margin: 0 0 10px 0; font-size: 1rem; color: white; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 5px;}
+        .info-card ul { padding-left: 18px; margin: 0; }
+        .info-card li { margin-bottom: 5px; }
+        
+        .info-card.red { border-top-color: #ff7675; }
+        .info-card.blue { border-top-color: #74b9ff; }
+        .info-card.green { border-top-color: #55efc4; }
+        .info-card.purple { border-top-color: #a29bfe; }
+        .info-card.gray { border-top-color: #b2bec3; }
+
+        /* 機票 */
+        .flight-card {
+            border-radius: 16px; padding: 20px; margin-bottom: 15px; 
+            border-left: 5px solid var(--neon-cyan);
+        }
+        .flight-row { display: flex; justify-content: space-between; align-items: center; }
+        .flight-main { font-size: 1.6rem; font-weight: 800; color: white; text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+        .flight-arrow-fix {
+            display: flex; align-items: center; justify-content: center; height: 100%; 
+            font-size: 1.5rem; color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        /* Sticky Nav */
+        .sticky-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: var(--nav-height);
+            background: rgba(15, 20, 30, 0.9); backdrop-filter: blur(12px);
+            display: flex; justify-content: space-around; align-items: center;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.4); z-index: 999;
+            padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; color: #aaa; transition: 0.2s; }
+        .nav-item.active { color: var(--neon-green); transform: translateY(-4px) scale(1.1); text-shadow: 0 0 8px var(--neon-green); }
+        .nav-icon { font-size: 1.4rem; margin-bottom: 2px; }
+
+        #topBtn {
+            display: none; position: fixed; bottom: 90px; right: 20px;
+            background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3);
+            width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5); z-index: 998; cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #topBtn:active { transform: scale(0.8); background: var(--neon-cyan); color: #000;}
+
+        /* --- 互動特效: 水波紋 Ripple --- */
+        .ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.4); transform: scale(0); animation: ripple 0.6s linear; pointer-events: none; }
+        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+        /* Reveal Card */
+        .reveal-card { opacity: 0; transform: translateY(50px); transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .reveal-card.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<div class="bg-particles">
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+</div>
+
+<div id="scroll-progress"></div>
+
+<header class="hero">
+    <h1 class="glitch-title">🇹🇭 泰嗨了吧！</h1>
+    <p>BANGKOK & PATTAYA 2026</p>
+</header>
+
+<div class="container">
+    
+    <div class="cyber-countdown reveal-card">
+        <div class="cyber-title">Mission Start In</div>
+        <div class="cyber-time" id="days-num">--</div>
+        <div class="cyber-status">SYSTEM READY</div>
+    </div>
+
+    <div class="checklist-group glass-card reveal-card">
+        <h4 style="margin:0 0 15px 0; color:white; font-size: 1.1rem;">⚠️ 行前快速檢查</h4>
+        <div class="check-item ripple-trigger"><span class="check-icon">✓</span>簽證：免簽 (60天)</div>
+        <div class="check-item ripple-trigger"><span class="check-icon">✓</span>護照：效期 6 個月以上</div>
+        <div class="check-item ripple-trigger"><span class="check-icon">✓</span>換匯：SuperRich / 1萬泰銖</div>
+        <div class="check-item ripple-trigger"><span class="check-icon">✓</span>禁忌：電子菸非法、寺廟穿著</div>
+    </div>
+
+    <div class="reveal-card">
+        <h3 class="section-title">💰 預算概覽</h3>
+        <div class="budget-grid">
+            <div class="budget-card glass-card ripple-trigger">
+                <div class="budget-txt">導遊小費總計</div>
+                <div class="budget-val">$9,000</div>
+                <div class="budget-txt">($300/天 x 6天)</div>
+            </div>
+            <div class="budget-card glass-card ripple-trigger">
+                <div class="budget-txt">建議換匯</div>
+                <div class="budget-val">฿10,000</div>
+                <div class="budget-txt">(約台幣 9千-1萬)</div>
+            </div>
+            <div class="budget-card glass-card ripple-trigger">
+                <div class="budget-txt">華航行李</div>
+                <div class="budget-val">23 KG</div>
+                <div class="budget-txt">(手提 7KG)</div>
+            </div>
+            <div class="budget-card glass-card ripple-trigger">
+                <div class="budget-txt">夜生活預算</div>
+                <div class="budget-val" style="color:var(--neon-pink);">∞</div>
+                <div class="budget-txt">豐儉由人 😏</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flight-card glass-card reveal-card">
+        <div class="flight-row" style="margin-bottom:10px; border-bottom:1px dashed rgba(255,255,255,0.1); padding-bottom:8px;">
+            <span style="font-weight:700; color:var(--neon-cyan);">CI 833 去程</span>
+            <span style="background:rgba(0, 243, 255, 0.2); color:var(--neon-cyan); padding:3px 8px; border-radius:4px; font-size:0.8rem;">2/25 (三)</span>
+        </div>
+        <div class="flight-row">
+            <div><div class="flight-main">07:00</div><div style="color:#ccc; font-size:0.9rem;">台北 TPE T1</div></div>
+            <div class="flight-arrow-fix">➔</div>
+            <div style="text-align:right;"><div class="flight-main">09:50</div><div style="color:#ccc; font-size:0.9rem;">曼谷 BKK</div></div>
+        </div>
+    </div>
+
+    <div class="flight-card glass-card reveal-card">
+        <div class="flight-row" style="margin-bottom:10px; border-bottom:1px dashed rgba(255,255,255,0.1); padding-bottom:8px;">
+            <span style="font-weight:700; color:var(--neon-cyan);">CI 832 回程</span>
+            <span style="background:rgba(0, 243, 255, 0.2); color:var(--neon-cyan); padding:3px 8px; border-radius:4px; font-size:0.8rem;">3/02 (一)</span>
+        </div>
+        <div class="flight-row">
+            <div><div class="flight-main">14:05</div><div style="color:#ccc; font-size:0.9rem;">曼谷 BKK</div></div>
+            <div class="flight-arrow-fix">➔</div>
+            <div style="text-align:right;"><div class="flight-main">18:40</div><div style="color:#ccc; font-size:0.9rem;">台北 TPE T1</div></div>
+        </div>
+    </div>
+
+    <h3 class="section-title">🗓️ 行程總覽</h3>
+
+    <div class="day-card glass-card reveal-card" id="day1">
+        <div class="day-header" style="background: linear-gradient(135deg, #00cba9, #00b894);">
+            <div class="day-title">DAY 01 芭城之夜</div>
+            <div class="day-date">2/25 (三)</div>
+        </div>
+        <div class="day-body">
+            <a href="https://www.google.com/maps/dir/Suvarnabhumi+Airport/M+Hotel+Pattaya/Tappia+Floating+Cafe+Pattaya/Walking+Street+Pattaya" target="_blank" class="map-btn ripple-trigger">
+                🗺️ 點我看本日路線 (機場▸芭達雅)
+            </a>
+            <ul class="timeline">
+                <li>機場接機 -> 直奔芭達雅</li>
+                <li>泰式古法按摩 (2hr)</li>
+                <li>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tappia+Floating+Cafe+Pattaya" target="_blank" class="place-link">TAPPIA Floating Cafe</a>
+                    <div class="place-meta"><span class="meta-tag star">★ 4.6</span><span class="meta-tag">夜釣小管</span></div>
+                </li>
+                <li>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Walking+Street+Pattaya" target="_blank" class="place-link">Walking Street</a> (紅燈區)
+                </li>
+            </ul>
+            <details class="rec-box">
+                <summary class="ripple-trigger">🍹 推薦酒吧 / 夜店</summary>
+                <div class="rec-content">
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Hot+Tuna+Bar+Pattaya" target="_blank" class="place-link">Hot Tuna Bar</a></span><span class="meta-tag">Live Band</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Lucifer+Disko+Pattaya" target="_blank" class="place-link">Lucifer Disko</a></span><span class="meta-tag">夜店</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Horizon+Rooftop+Restaurant+and+Bar+Pattaya" target="_blank" class="place-link">Horizon Rooftop</a></span><span class="meta-tag star">★ 4.6</span></div>
+                </div>
+            </details>
+            <div style="margin-top:20px; font-size:0.9rem; color:#ccc; border-top:1px dashed rgba(255,255,255,0.1); padding-top:10px;">
+                🏨 住宿 (二選一)：<br>
+                • <a href="https://www.google.com/maps/search/?api=1&query=M+Hotel+Pattaya" target="_blank" class="place-link">M Hotel Pattaya</a><br>
+                • <a href="https://www.google.com/maps/search/?api=1&query=J+Hotel+Pattaya" target="_blank" class="place-link">J Hotel Pattaya</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="day-card glass-card reveal-card" id="day2">
+        <div class="day-header" style="background: linear-gradient(135deg, #00b894, #55efc4);">
+            <div class="day-title">DAY 02 水陸總動員</div>
+            <div class="day-date">2/26 (四)</div>
+        </div>
+        <div class="day-body">
+            <a href="https://www.google.com/maps/dir/M+Hotel+Pattaya/Pattaya+Floating+Market/Tiger+Park+Pattaya/Mongchang+Cafe" target="_blank" class="map-btn ripple-trigger">
+                🗺️ 點我看本日路線 (水上市場▸老虎園)
+            </a>
+            <ul class="timeline">
+                <li>翡翠灣水上活動 (9項設施)</li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Pattaya+Floating+Market" target="_blank" class="place-link">四方水上市場</a></li>
+                <li>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tiger+Park+Pattaya" target="_blank" class="place-link">老虎園 (Tiger Park)</a>
+                    <div class="place-meta"><span class="meta-tag">不含合照</span></div>
+                </li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Mongchang+Cafe+Pattaya" target="_blank" class="place-link">Mongchang Cafe</a> (大象)</li>
+                <li>晚餐：活蝦活蟹燒烤吃到飽</li>
+            </ul>
+            <div style="margin-top:20px; font-size:0.9rem; color:#ccc;">🏨 住宿：續住前一晚 (M Hotel / J Hotel)</div>
+        </div>
+    </div>
+
+    <div class="day-card glass-card reveal-card" id="day3">
+        <div class="day-header" style="background: linear-gradient(135deg, #0984e3, #74b9ff);">
+            <div class="day-title">DAY 03 沙美跳島</div>
+            <div class="day-date">2/27 (五)</div>
+        </div>
+        <div class="day-body">
+            <a href="https://www.google.com/maps/dir/Ban+Phe+Pier/Sai+Kaew+Beach" target="_blank" class="map-btn ripple-trigger">
+                🗺️ 點我看本日路線 (前往沙美島)
+            </a>
+            <ul class="timeline">
+                <li>羅永碼頭搭船 -> 沙美島</li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Sai+Kaew+Beach+Koh+Samet" target="_blank" class="place-link">鑽石沙灘 (Sai Kaew)</a></li>
+                <li>晚餐：海鮮餐 + <strong style="color:var(--neon-pink);">火舞秀 🔥</strong></li>
+            </ul>
+
+            <details class="rec-box">
+                <summary class="ripple-trigger">🏝️ 沙美島推薦大全 (吃/喝/按)</summary>
+                <div class="rec-content">
+                    <div class="rec-category-title">🍽️ 美食</div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Ploy+Talay+Restaurant+Koh+Samet" target="_blank" class="place-link">Ploy Talay</a></span><span class="meta-tag star">★ 火舞</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=The+Kitchen+Samed" target="_blank" class="place-link">The Kitchen Samed</a></span><span class="meta-tag">泰菜</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Red+Ginger+Koh+Samet" target="_blank" class="place-link">Red Ginger</a></span><span class="meta-tag">BBQ</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Samed+Villa+Restaurant" target="_blank" class="place-link">Samed Villa</a></span><span class="meta-tag">氣氛</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Banana+Bar+Koh+Samet" target="_blank" class="place-link">Banana Bar</a></span><span class="meta-tag">傳統</span></div>
+                    
+                    <div class="rec-category-title">🍺 酒吧</div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Naga+Bar+Koh+Samet" target="_blank" class="place-link">Naga Bar</a></span><span class="meta-tag">螢光漆</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Silver+Sand+Bar+Koh+Samet" target="_blank" class="place-link">Silver Sand Bar</a></span><span class="meta-tag">跳舞</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Audi+Bar+Koh+Samet" target="_blank" class="place-link">Audi Bar</a></span><span class="meta-tag">Live</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Toks+Little+Hut" target="_blank" class="place-link">Tok's Little Hut</a></span><span class="meta-tag">懶骨頭</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Reggae+Pub+Koh+Samet" target="_blank" class="place-link">Reggae Pub</a></span><span class="meta-tag">雷鬼</span></div>
+
+                    <div class="rec-category-title">💆 按摩</div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Sai+Kaew+Beach+Massage" target="_blank" class="place-link">Sai Kaew Beach Massage</a></span><span class="meta-tag cost">CP高</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Sai+Kaew+Beach+Resort" target="_blank" class="place-link">Sai Kaew Resort Spa</a></span><span class="meta-tag">高級</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Lima+Coco+Resort" target="_blank" class="place-link">Lima Coco Massage</a></span><span class="meta-tag star">★ 好評</span></div>
+                </div>
+            </details>
+            <div style="margin-top:20px; font-size:0.9rem; color:#ccc; border-top:1px dashed rgba(255,255,255,0.1); padding-top:10px;">
+                🏨 住宿：<a href="https://www.google.com/maps/search/?api=1&query=Avatara+Resort+Koh+Samet" class="place-link">Avatara Resort</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="day-card glass-card reveal-card" id="day4">
+        <div class="day-header" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+            <div class="day-title">DAY 04 曼谷夜未眠</div>
+            <div class="day-date">2/28 (六)</div>
+        </div>
+        <div class="day-body">
+            <a href="https://www.google.com/maps/dir/Ban+Phe+Pier/Tamnanpar+Classic+Forest+Restaurant/JODD+FAIRS+Rama+9" target="_blank" class="map-btn ripple-trigger">
+                🗺️ 點我看本日路線 (返回曼谷)
+            </a>
+            <ul class="timeline">
+                <li>午餐：<a href="https://www.google.com/maps/search/?api=1&query=Tamnanpar+Restaurant+Rayong" target="_blank" class="place-link">綠光森林</a></li>
+                <li>驅車返回曼谷市區</li>
+                <li>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Jodd+Fairs+Rama+9" target="_blank" class="place-link">喬德夜市 (Jodd Fairs)</a>
+                    <div class="place-meta"><span class="meta-tag star">★ 4.3</span><span class="meta-tag">火山排骨</span></div>
+                </li>
+            </ul>
+
+            <details class="rec-box">
+                <summary class="ripple-trigger">🌃 曼谷替代行程 (景點/夜生活)</summary>
+                <div class="rec-content">
+                    <div class="rec-category-title">🛍️ 景點/購物</div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=ICONSIAM" target="_blank" class="place-link">ICONSIAM</a></span><span class="meta-tag star">★ 必去</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Asiatique+The+Riverfront" target="_blank" class="place-link">Asiatique</a></span><span class="meta-tag">摩天輪</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Tichuca+Rooftop+Bar" target="_blank" class="place-link">Tichuca</a></span><span class="meta-tag">水母吧</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Big+C+Supercenter+Rajdamri" target="_blank" class="place-link">Big C Rajdamri</a></span><span class="meta-tag">掃貨</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Mahanakhon+SkyWalk" target="_blank" class="place-link">Mahanakhon</a></span><span class="meta-tag">玻璃步道</span></div>
+
+                    <div class="rec-category-title">🕺 夜生活</div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Nana+Plaza" target="_blank" class="place-link">Nana Plaza</a></span><span class="meta-tag">👀</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Soi+Cowboy" target="_blank" class="place-link">Soi Cowboy</a></span><span class="meta-tag">牛仔巷</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Route66+Club+Bangkok" target="_blank" class="place-link">Route 66</a></span><span class="meta-tag">RCA</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=Onyx+Bangkok" target="_blank" class="place-link">Onyx</a></span><span class="meta-tag">百大</span></div>
+                    <div class="rec-item"><span><a href="https://www.google.com/maps/search/?api=1&query=TopOne+Club+Bangkok" target="_blank" class="place-link">TopOne Club</a></span><span class="meta-tag">超火紅</span></div>
+                </div>
+            </details>
+            <div style="margin-top:20px; font-size:0.9rem; color:#ccc; border-top:1px dashed rgba(255,255,255,0.1); padding-top:10px;">
+                🏨 住宿 (三選一)：<br>
+                • <a href="https://www.google.com/maps/search/?api=1&query=Cross+Vibe+Bangkok+Sukhumvit" target="_blank" class="place-link">Cross Vibe Bangkok</a><br>
+                • <a href="https://www.google.com/maps/search/?api=1&query=Graph+Hotel+Bangkok" target="_blank" class="place-link">Graph Hotels</a><br>
+                • <a href="https://www.google.com/maps/search/?api=1&query=Best+Western+Chatuchak" target="_blank" class="place-link">Best Western Chatuchak</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="day-card glass-card reveal-card" id="day5">
+        <div class="day-header" style="background: linear-gradient(135deg, #e17055, #fab1a0);">
+            <div class="day-title">DAY 05 經典路線</div>
+            <div class="day-date">3/1 (日)</div>
+        </div>
+        <div class="day-body">
+            <a href="https://www.google.com/maps/dir/Cross+Vibe+Bangkok+Sukhumvit/Maeklong+Railway+Market/Damnoen+Saduak+Floating+Market/After+the+Rain+Coffee+%26+Gallery/River+City+Bangkok" target="_blank" class="map-btn ripple-trigger">
+                🗺️ 點我看本日路線 (鐵道▸水上▸郵輪)
+            </a>
+            <ul class="timeline">
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Maeklong+Railway+Market" target="_blank" class="place-link">美功鐵道市場</a> (看火車)</li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Damnoen+Saduak+Floating+Market" target="_blank" class="place-link">丹能莎朵水上市場</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=After+the+Rain+Coffee+Gallery" target="_blank" class="place-link">After The Rain Cafe</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Chao+Phraya+Princess" target="_blank" class="place-link">昭披耶公主號晚餐</a> 🛳️</li>
+            </ul>
+            <div style="margin-top:20px; font-size:0.9rem; color:#ccc;">🏨 住宿：續住前一晚 (Cross Vibe / Graph / Best Western)</div>
+        </div>
+    </div>
+
+    <div class="day-card glass-card reveal-card" id="day6">
+        <div class="day-header" style="background: linear-gradient(135deg, #636e72, #b2bec3);">
+            <div class="day-title">DAY 06 平安返家</div>
+            <div class="day-date">3/02 (一)</div>
+        </div>
+        <div class="day-body">
+            <a href="https://www.google.com/maps/dir/Cross+Vibe+Bangkok+Sukhumvit/Suvarnabhumi+Airport" target="_blank" class="map-btn ripple-trigger">
+                🗺️ 點我看本日路線 (前往機場)
+            </a>
+            <ul class="timeline">
+                <li>11:05 需抵達機場</li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport" target="_blank" class="place-link">蘇凡納布機場 (BKK)</a></li>
+                <li>King Power 免稅店</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3 class="section-title">⚠️ 旅遊注意事項大全</h3>
+    <div class="grid-4 reveal-card">
+        <div class="info-card glass-card red">
+            <h4>⛔ 絕對禁忌</h4>
+            <ul>
+                <li style="color:#ff7675; font-weight:bold;">電子菸全境非法，抓到重罰！</li>
+                <li>公共場所禁止吸食大麻。</li>
+                <li>摸頭是禁忌，不要摸小孩的頭。</li>
+                <li>不要用腳指人或佛像。</li>
+            </ul>
+        </div>
+        <div class="info-card glass-card blue">
+            <h4>💸 小費文化</h4>
+            <ul>
+                <li>按摩：建議 $50-100 泰銖。</li>
+                <li>床頭/行李：每件/晚 $20 泰銖。</li>
+                <li>切記：給紙鈔，勿給硬幣。</li>
+            </ul>
+        </div>
+        <div class="info-card glass-card green">
+            <h4>🚕 交通與安全</h4>
+            <ul>
+                <li>計程車用 Grab/Bolt 叫車最穩。</li>
+                <li>泰國為右駕，過馬路先看右。</li>
+                <li>路邊攤生水勿飲，買瓶裝水。</li>
+            </ul>
+        </div>
+        <div class="info-card glass-card purple">
+            <h4>👗 穿著與廟宇</h4>
+            <ul>
+                <li>進寺廟需脫鞋、脫帽。</li>
+                <li>不可穿無袖、短褲短裙(需過膝)。</li>
+                <li>防曬乳、墨鏡、帽子必備。</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3 class="section-title">📝 旅行社備註</h3>
+    <div class="grid-4 reveal-card">
+        <div class="info-card glass-card gray">
+            <h4>🚗 導遊用車</h4>
+            <p>每日上限 10 小時，超時費 $500/hr。</p>
+        </div>
+        <div class="info-card glass-card gray">
+            <h4>🛫 特殊航班</h4>
+            <p>凌晨/清晨抵達航班：需加收 $1800/人。</p>
+        </div>
+        <div class="info-card glass-card gray">
+            <h4>✏️ 變更行程</h4>
+            <p>請以文字訊息提供，單次修改為限。</p>
+        </div>
+        <div class="info-card glass-card gray">
+            <h4>❌ 取消規定</h4>
+            <p>出發前 30-21 天扣 10%；3-1 天扣 70%。</p>
+        </div>
+    </div>
+
+</div>
+
+<nav class="sticky-nav">
+    <a href="#day1" class="nav-item ripple-trigger"><div class="nav-icon">🏝️</div>芭城</a>
+    <a href="#day2" class="nav-item ripple-trigger"><div class="nav-icon">🐅</div>動物</a>
+    <a href="#day3" class="nav-item ripple-trigger"><div class="nav-icon">🚤</div>沙美</a>
+    <a href="#day4" class="nav-item ripple-trigger"><div class="nav-icon">🍸</div>曼谷</a>
+    <a href="#day5" class="nav-item ripple-trigger"><div class="nav-icon">🚂</div>經典</a>
+    <a href="#day6" class="nav-item ripple-trigger"><div class="nav-icon">✈️</div>返家</a>
+</nav>
+
+<button id="topBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆️</button>
+
+<script>
+    // 1. 倒數計時 (Cyberpunk Style)
+    const targetDate = new Date("2026-02-25T00:00:00").getTime();
+    const cdDiv = document.getElementById("days-num");
+    function updateCD() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+        if(diff < 0) { cdDiv.innerHTML = "GO!"; return; }
+        const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+        cdDiv.innerHTML = days;
+    }
+    updateCD(); setInterval(updateCD, 3600000);
+
+    // 2. Scroll Reveal (互動動畫)
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-card').forEach(card => {
+        observer.observe(card);
+    });
+
+    // 3. 頂部閱讀進度條
+    window.onscroll = function() {
+        let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        let scrolled = (winScroll / height) * 100;
+        document.getElementById("scroll-progress").style.width = scrolled + "%";
+        const topBtn = document.getElementById("topBtn");
+        if(winScroll > 500) topBtn.style.display = "block";
+        else topBtn.style.display = "none";
+    }
+
+    // 4. 水波紋互動特效 (Ripple Effect)
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.ripple-trigger')) {
+            const target = e.target.closest('.ripple-trigger');
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            const rect = target.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+            ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+            target.appendChild(ripple);
+            setTimeout(() => { ripple.remove(); }, 600);
+        }
+    });
+
+    // PWA
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js');
+        });
+    }
+</script>
+
+</body>
+</html>

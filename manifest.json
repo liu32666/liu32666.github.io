@@ -1,0 +1,21 @@
+{
+  "name": "泰嗨了吧！",
+  "short_name": "🇹🇭",
+  "description": "曼谷芭達雅六日行程規劃",
+  "start_url": "/index.html",  // <--- 修正點：直接指向根目錄
+  "display": "standalone",
+  "background_color": "#0f2027",
+  "theme_color": "#0f2027",
+  "icons": [
+    {
+      "src": "icon-192.png", // 由於在根目錄，相對路徑即可
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png", // 由於在根目錄，相對路徑即可
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
